@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
 import { delayAnimationFrame } from '../src/delayAnimationFrame.js';
