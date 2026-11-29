@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { instanceOf } from '../../../src/index.js';
+import { instanceOf } from '../../../src/predicate/factory/instanceOf.js';
 import { withSize } from '../../../src/predicate/factory/withSize.js';
 
 describe('withSize()', () => {
@@ -14,11 +14,11 @@ describe('withSize()', () => {
   it('Throws when given an invalid range', () => {
     expect(() => {
       withSize(instanceOf(Set), [100, 1]);
-    }).toThrowError();
+    }).toThrow();
 
     expect(() => {
       withSize(instanceOf(Set), [-100, 100]);
-    }).toThrowError();
+    }).toThrow();
   });
 
   it('Returns true for strings with the specified length', () => {

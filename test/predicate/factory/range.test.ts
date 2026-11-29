@@ -28,6 +28,6 @@ describe('range()', () => {
     [10, 1],
     [1, 1],
   ])('Invalid ranges throw - min: %o max: %o', (min, max) => {
-    expect(() => range(min, max)).toThrowError();
+    expect(() => range(min, max)).toThrow();
   });
 });

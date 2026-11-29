@@ -31,6 +31,6 @@ describe('assertPredicate', () => {
         isInteger,
         (input) => new AssertionError({ message: 'input is not an integer', actual: input }),
       );
-    }).toThrowError(AssertionError);
+    }).toThrow(AssertionError);
   });
 });
