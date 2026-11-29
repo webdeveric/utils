@@ -10,6 +10,7 @@ export * from './maybeArray.js';
 export * from './nonNullable.js';
 export * from './nullable.js';
 export * from './nullish.js';
+export * from './oneOf.js';
 export * from './optional.js';
 export * from './range.js';
 export * from './record.js';
