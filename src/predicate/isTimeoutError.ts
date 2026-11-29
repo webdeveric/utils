@@ -23,6 +23,7 @@ export const isTimeoutError = shape<TimeoutError>({
   name: literal('TimeoutError'),
   message: isString,
   stack: optional(isString),
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   code: isNumber,
   INDEX_SIZE_ERR: literal(1),
   DOMSTRING_SIZE_ERR: literal(2),
