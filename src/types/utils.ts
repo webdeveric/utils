@@ -126,11 +126,38 @@ export type UnionToIntersection<Union> = (Union extends any ? (union: Union) => 
   ? Type
   : never;
 
-export type IntersectionOf<T extends unknown[]> = T extends [infer First, ...infer Rest]
-  ? First & IntersectionOf<Rest>
-  : unknown;
+/**
+ * Tail-recursive so TypeScript can evaluate long tuples (up to ~1000 elements)
+ * without hitting the instantiation depth limit.
+ *
+ * @internal
+ */
+export type IntersectionOfAccumulator<T extends readonly unknown[], Result> = T extends readonly [
+  infer First,
+  ...infer Rest,
+]
+  ? IntersectionOfAccumulator<Rest, Result & First>
+  : Result;
 
-export type UnionOf<T extends unknown[]> = T extends [infer First, ...infer Rest] ? First | UnionOf<Rest> : never;
+/**
+ * Intersection of the element types of `T`.
+ *
+ * @example
+ * ```ts
+ * type Example = IntersectionOf<[{ a: 1 }, { b: 2 }]>; // { a: 1 } & { b: 2 }
+ * ```
+ */
+export type IntersectionOf<T extends readonly unknown[]> = IntersectionOfAccumulator<T, unknown>;
+
+/**
+ * Union of the element types of `T`.
+ *
+ * @example
+ * ```ts
+ * type Example = UnionOf<[1, 'a', true]>; // 1 | 'a' | true
+ * ```
+ */
+export type UnionOf<T extends readonly unknown[]> = T[number];
 
 export type Pretty<Type> = {
   [Property in keyof Type]: Type[Property];

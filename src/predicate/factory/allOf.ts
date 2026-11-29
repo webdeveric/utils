@@ -17,7 +17,7 @@ export const allOf = <Predicates extends NonEmptyArray<TypePredicateFn<unknown>>
   ...predicates: Predicates
 ): TypePredicateFn<IntersectionOf<InferPredicatesReturnType<Predicates>>> => {
   if (!predicates.length) {
-    throw new Error('Predicate functions not provided');
+    throw new TypeError('Predicate functions not provided');
   }
 
   return (input: unknown): input is IntersectionOf<InferPredicatesReturnType<Predicates>> =>

@@ -13,6 +13,7 @@
     "escaperegexp",
     "fcrdns",
     "hostnames",
+    "jsdom",
     "keyof",
     "Newable",
     "nvmrc",

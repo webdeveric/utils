@@ -38,6 +38,10 @@ export default {
             release: 'patch',
           },
           {
+            type: 'perf',
+            release: 'patch',
+          },
+          {
             type: 'chore',
             scope: 'spelling',
             release: 'patch',
@@ -57,6 +61,7 @@ export default {
             { type: 'chore', scope: 'deps-minor', section: 'Dependencies' },
             { type: 'docs', section: 'Documentation' },
             { type: 'refactor', section: 'Refactoring' },
+            { type: 'perf', section: 'Performance Improvements' },
             { type: 'chore', scope: 'spelling', section: 'Other' },
           ],
         },
