@@ -27,6 +27,6 @@ describe('jsonParse()', () => {
       name: 'test',
     });
 
-    expect(() => jsonParse('[]', undefined, assertIsObject)).toThrowError();
+    expect(() => jsonParse('[]', undefined, assertIsObject)).toThrow();
   });
 });

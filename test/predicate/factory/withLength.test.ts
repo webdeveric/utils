@@ -15,11 +15,11 @@ describe('withLength()', () => {
   it('Throws when given an invalid range', () => {
     expect(() => {
       withLength(isString, [100, 1]);
-    }).toThrowError();
+    }).toThrow();
 
     expect(() => {
       withLength(isString, [-100, 100]);
-    }).toThrowError();
+    }).toThrow();
   });
 
   it('Returns true for strings with the specified length', () => {

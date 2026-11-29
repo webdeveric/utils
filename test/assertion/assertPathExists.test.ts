@@ -8,20 +8,20 @@ describe('assertPathExists()', () => {
   it('Throws when path does not exist on object', () => {
     expect(() => {
       assertPathExists({ name: 'Test' }, 'name');
-    }).not.toThrowError();
+    }).not.toThrow();
 
     expect(() => {
       assertPathExists({ name: 'Test' }, 'age');
-    }).toThrowError();
+    }).toThrow();
   });
 
   it('Throws when path does not pass predicate validation', () => {
     expect(() => {
       assertPathExists({ name: 'Test' }, 'name', isString);
-    }).not.toThrowError();
+    }).not.toThrow();
 
     expect(() => {
       assertPathExists({ name: 'Test' }, 'name', isNumber);
-    }).toThrowError();
+    }).toThrow();
   });
 });

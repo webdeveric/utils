@@ -1,5 +1,6 @@
 {
   "entryPoints": ["src/**/*.ts"],
+  "exclude": ["src/internal/**"],
   "out": "docs",
   "excludeInternal": true,
   "excludeNotDocumented": false,

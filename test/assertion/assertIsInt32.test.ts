@@ -8,13 +8,13 @@ describe('assertIsInt32()', () => {
     (input) => {
       expect(() => {
         assertIsInt32(input);
-      }).toThrowError();
+      }).toThrow();
     },
   );
 
   it.each([-1, 0, 1, -2_147_483_648, 2_147_483_647])('Does not throw when input is valid: %s', (input) => {
     expect(() => {
       assertIsInt32(input);
-    }).not.toThrowError();
+    }).not.toThrow();
   });
 });

@@ -42,23 +42,23 @@ describe('set()', () => {
       },
     };
 
-    expect(() => set(input, 'job.details.startDate', 'some date')).toThrowError(
+    expect(() => set(input, 'job.details.startDate', 'some date')).toThrow(
       'Path "job.details" does not exist in the input object',
     );
   });
 
   it('throws an error when path is empty', () => {
-    expect(() => set({}, '', true)).toThrowError('Path cannot be an empty string');
+    expect(() => set({}, '', true)).toThrow('Path cannot be an empty string');
   });
 
   it('throws an error when path is invalid', () => {
-    expect(() => set({}, '...', true)).toThrowError('Path must have at least one part');
+    expect(() => set({}, '...', true)).toThrow('Path must have at least one part');
   });
 
   it.each(['name.__proto__', 'name.constructor', 'name.prototype'])(
     'does not allow polluting the prototype chain: "%s"',
     (path) => {
-      expect(() => set({ name: 'test' }, path, true)).toThrowError('Cannot pollute prototype');
+      expect(() => set({ name: 'test' }, path, true)).toThrow('Cannot pollute prototype');
     },
   );
 });
