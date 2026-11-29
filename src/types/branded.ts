@@ -1,5 +1,8 @@
 import type { Primitive } from './common.js';
 
+/**
+ * @internal
+ */
 export declare const brand: unique symbol;
 
 export type Brand<Id> = {
