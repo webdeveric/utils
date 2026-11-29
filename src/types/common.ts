@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import type { NotPromise } from './utils.js';
+import type { NotPromise, Pretty } from './utils.js';
 
 export type Primitive = string | number | boolean | bigint | symbol | undefined | null;
 
@@ -19,8 +19,6 @@ export type JsonArray = JsonValue[];
 
 export type JsonValue = string | number | boolean | null | object | JsonObject | JsonArray;
 
-export type TypeOf = 'undefined' | 'object' | 'boolean' | 'number' | 'bigint' | 'string' | 'symbol' | 'function';
-
 export type TypeOfMapping = {
   undefined: undefined;
   object: object;
@@ -31,6 +29,8 @@ export type TypeOfMapping = {
   symbol: symbol;
   function: Function;
 };
+
+export type TypeOf = Pretty<keyof TypeOfMapping>;
 
 export type Builtin = Date | Error | Function | Primitive | RegExp;
 
