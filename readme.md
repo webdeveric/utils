@@ -21,3 +21,18 @@ npm i @webdeveric/utils --save
 ```shell
 yarn add @webdeveric/utils
 ```
+
+## Usage
+
+This package is ESM only and has no root entry point.
+
+Import each utility from its own subpath:
+
+```ts
+import { chunk } from '@webdeveric/utils/chunk';
+import { assertIsString } from '@webdeveric/utils/assertion/assertIsString';
+import { isString } from '@webdeveric/utils/predicate/isString';
+import { shape } from '@webdeveric/utils/predicate/factory/shape';
+
+import type { Primitive } from '@webdeveric/utils/types/common';
+```
