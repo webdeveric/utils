@@ -82,7 +82,7 @@
   },
   "homepage": "https://github.com/webdeveric/utils/#readme",
   "scripts": {
-    "clean": "rimraf ./dist/ ./cache/ ./coverage/",
+    "clean": "rimraf ./dist/ ./docs/ ./cache/ ./coverage/",
     "prebuild": "pnpm clean",
     "build": "tsc --build tsconfig.cjs.json tsconfig.mjs.json --force",
     "build:docs": "typedoc",
