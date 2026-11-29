@@ -3,9 +3,9 @@
   "compilerOptions": {
     "noEmit": false,
     "rootDir": "./src",
-    "outDir": "./dist/mjs",
+    "outDir": "./dist",
     "verbatimModuleSyntax": true,
-    "tsBuildInfoFile": "./cache/mjs.tsbuildinfo"
+    "tsBuildInfoFile": "./cache/src.tsbuildinfo"
   },
   "include": ["src/**/*"]
 }

@@ -17,8 +17,6 @@
   },
   "type": "module",
   "sideEffects": false,
-  "main": "./dist/mjs/index.js",
-  "types": "./dist/types/index.d.ts",
   "engines": {
     "node": ">=18.0.0"
   },
@@ -37,35 +35,10 @@
     ]
   },
   "exports": {
-    ".": {
-      "types": "./dist/types/index.d.ts",
-      "require": "./dist/cjs/index.js",
-      "import": "./dist/mjs/index.js"
-    },
-    "./predicate/factory": {
-      "types": "./dist/types/predicate/factory/index.d.ts",
-      "require": "./dist/cjs/predicate/factory/index.js",
-      "import": "./dist/mjs/predicate/factory/index.js"
-    },
-    "./predicate": {
-      "types": "./dist/types/predicate/index.d.ts",
-      "require": "./dist/cjs/predicate/index.js",
-      "import": "./dist/mjs/predicate/index.js"
-    },
-    "./assertion": {
-      "types": "./dist/types/assertion/index.d.ts",
-      "require": "./dist/cjs/assertion/index.js",
-      "import": "./dist/mjs/assertion/index.js"
-    },
-    "./types": {
-      "types": "./dist/types/types/index.d.ts",
-      "require": "./dist/cjs/types/index.js",
-      "import": "./dist/mjs/types/index.js"
-    },
+    ".": null,
     "./*": {
-      "types": "./dist/types/*.d.ts",
-      "require": "./dist/cjs/*.js",
-      "import": "./dist/mjs/*.js"
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
     },
     "./internal/*": null,
     "./package.json": "./package.json"
@@ -84,10 +57,9 @@
   "scripts": {
     "clean": "rimraf ./dist/ ./docs/ ./cache/ ./coverage/",
     "prebuild": "pnpm clean",
-    "build": "tsc --build tsconfig.cjs.json tsconfig.mjs.json --force",
+    "build": "tsc --build tsconfig.src.json --force",
     "build:docs": "typedoc",
-    "postbuild": "echo '{\"type\":\"commonjs\"}' > ./dist/cjs/package.json",
-    "typecheck": "tsc --build --verbose --noEmit",
+    "typecheck": "tsc --build --verbose",
     "lint": "eslint ./*.{js,cjs,mjs,ts,cts,mts} ./src/ ./bench/ ./test/ --ext .ts,.mjs,.cjs",
     "bench": "vitest bench",
     "test": "vitest --typecheck",
