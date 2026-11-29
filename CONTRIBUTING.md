@@ -2,18 +2,14 @@
 
 ## Setup
 
-```shell
-git clone https://github.com/webdeveric/utils.git
-cd utils
-corepack enable
-pnpm install --frozen-lockfile
-```
+1. [Install `pnpm` 12+](https://pnpm.io/installation) if you don't have it already.
+1. `git clone https://github.com/webdeveric/utils.git`
+1. `cd utils`
+1. `pnpm install --frozen-lockfile`
 
 ### Node.js version
 
-This project uses the Node version in [.node-version](.node-version).
-
-Run `fnm use` or `nvm use` to ensure you're using the correct Node.js version.
+`pnpm` 12+ manages the Node.js version for this project.
 
 ## Testing
 
