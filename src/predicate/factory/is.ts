@@ -16,7 +16,7 @@ export const is = <const Values extends NonEmptyArray<unknown>>(
   ...values: Values
 ): TypePredicateFn<UnionOf<Values>> => {
   if (!values.length) {
-    throw new Error('Values not provided');
+    throw new TypeError('Values not provided');
   }
 
   return (input: unknown): input is UnionOf<Values> => values.some((value) => Object.is(input, value));
