@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { isJSONable } from '../../src/predicate/isJSONable.js';
 
-import type { JsonValue } from '../../src/index.js';
+import type { JsonValue } from '../../src/types/common.js';
 
 describe('isJSONable()', () => {
   it('should return true for objects with a toJSON method', () => {

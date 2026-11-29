@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 
 import { stringLength } from '../../../src/predicate/factory/stringLength.js';
 
-import type { AlphanumericCharacter } from '../../../src/index.js';
+import type { AlphanumericCharacter } from '../../../src/types/strings.js';
 
 describe('stringLength()', () => {
   it('Returns a type predicate function', () => {

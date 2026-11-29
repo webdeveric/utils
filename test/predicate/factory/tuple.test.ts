@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 
-import { isFiniteNumber, isString } from '../../../src/index.js';
 import { tuple } from '../../../src/predicate/factory/tuple.js';
+import { isFiniteNumber } from '../../../src/predicate/isFiniteNumber.js';
+import { isString } from '../../../src/predicate/isString.js';
 
 describe('tuple()', () => {
   it('Returns a type predicate function', () => {
