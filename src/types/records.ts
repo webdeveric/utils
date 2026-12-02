@@ -37,3 +37,7 @@ export type RequireAtLeastOne<Type, Keys extends keyof Type = keyof Type> = Pick
   {
     [Key in Keys]-?: Required<Pick<Type, Key>> & Partial<Pick<Type, Exclude<Keys, Key>>>;
   }[Keys];
+
+export type RequireKeyType<Type, KeyType extends PropertyKey> = {
+  [Key in keyof Type]: Key extends KeyType ? Type[Key] : never;
+};
