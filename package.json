@@ -23,13 +23,13 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.23.0",
+      "version": "12.29.0",
       "onFail": "warn"
     },
     "runtime": [
       {
         "name": "node",
-        "version": "^26.13.1",
+        "version": "^26.15.0",
         "onFail": "download"
       }
     ]
@@ -76,31 +76,31 @@
   },
   "prettier": "@webdeveric/prettier-config",
   "devDependencies": {
-    "@commitlint/config-conventional": "^21.2.4",
-    "@commitlint/types": "^21.2.3",
-    "@types/node": "^26.6.11",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@webdeveric/eslint-config-ts": "^0.12.1",
     "@webdeveric/prettier-config": "^0.4.0",
     "@webdeveric/ts-data-structures": "^1.0.1",
-    "commitlint": "^21.2.4",
+    "commitlint": "^21.3.0",
     "commitlint-plugin-cspell": "^0.9.5",
     "conventional-changelog-conventionalcommits": "^9.3.1",
-    "cspell": "^10.5.2",
+    "cspell": "^10.7.0",
     "eslint": "^8.57.1",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import": "^2.32.0",
     "husky": "^9.1.7",
-    "jsdom": "^31.0.1",
-    "lint-staged": "^17.6.2",
-    "prettier": "^3.10.1",
-    "rimraf": "^6.1.4",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.5",
     "semantic-release": "^25.0.9",
     "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "validate-package-exports": "^1.7.0",
+    "validate-package-exports": "^1.7.2",
     "vitest": "^5.1.2"
   }
 }
