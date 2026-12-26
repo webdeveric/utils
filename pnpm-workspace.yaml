@@ -18,8 +18,6 @@ minimumReleaseAgeExclude:
 minimumReleaseAgeExcludePrune: true
 
 overrides:
-  glob@<=14.0.5: ^14.0.6
-  nanoid@<3.3.18: ^3.3.18
   tar@<8.0.2: ^8.0.2
 
 update:
