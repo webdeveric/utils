@@ -1,10 +1,8 @@
 import { randomInt } from './randomInt.js';
 
-import type { NonEmptyArray } from './types/arrays.js';
+import type { ItemOf } from './types/arrays.js';
 
-export function getRandomItem<Type>(input: NonEmptyArray<Type>): Type;
-
-export function getRandomItem<Type>(input: Type[]): Type | undefined;
+export function getRandomItem<Input extends unknown[] | []>(input: Input): ItemOf<Input>;
 
 /**
  * Get a random item from `input`.
