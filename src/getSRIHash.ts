@@ -36,7 +36,8 @@ function getSRIPrefix<Algo extends ShaAlgorithm>(algorithm: Algo): SriPrefix<Alg
  */
 export async function getSRIHash<Algo extends ShaAlgorithm>(
   algorithm: Algo,
-  content: BufferSource | string,
+  // `BufferSource` is not used here because it requires the DOM lib.
+  content: string | ArrayBuffer | ArrayBufferView<ArrayBuffer>,
 ): Promise<SriHash<Algo>> {
   assertPredicate(algorithm, isShaAlgorithm, 'algorithm must be sha-256, sha-384, or sha-512');
 
