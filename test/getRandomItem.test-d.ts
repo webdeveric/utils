@@ -86,4 +86,26 @@ describe('getRandomItem()', () => {
     expectTypeOf<typeof picks>().toEqualTypeOf<(number | undefined)[]>();
     expectTypeOf<typeof nonEmptyPicks>().toEqualTypeOf<number[]>();
   });
+
+  it('Uses the expected type to infer the items of an inline array', () => {
+    const literal: 'a' | 'b' = getRandomItem(['a', 'b']);
+    const object: { kind: 'x' } | { kind: 'y' } = getRandomItem([{ kind: 'x' }, { kind: 'y' }]);
+    const tuple: [number, string] | undefined = getRandomItem([
+      [1, 'a'],
+      [2, 'b'],
+    ]);
+
+    expectTypeOf(literal).toExtend<'a' | 'b'>();
+    expectTypeOf(object).toExtend<{ kind: 'x' } | { kind: 'y' }>();
+    expectTypeOf(tuple).toExtend<[number, string] | undefined>();
+  });
+
+  it('Includes `undefined` even when the expected type does not', () => {
+    const data: number[] = [1, 2, 3];
+
+    // @ts-expect-error `data` could be empty.
+    const randomItem: number = getRandomItem(data);
+
+    expectTypeOf(randomItem).toEqualTypeOf<number>();
+  });
 });
