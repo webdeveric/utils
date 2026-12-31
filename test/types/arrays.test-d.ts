@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
-import type { First, Last, Head, Tail, GetLength, IfLength, IfEmpty, IfArray } from '../../src/types/arrays.js';
+import type { First, Last, Head, Tail, GetLength, IfLength, IfEmpty, IfArray, ItemOf } from '../../src/types/arrays.js';
 
 describe('First', () => {
   it('returns the first element of an array', () => {
@@ -59,5 +59,22 @@ describe('IfArray', () => {
 
   it('returns the false type if the type is not an array', () => {
     expectTypeOf<IfArray<number, 'yes', 'no'>>().toEqualTypeOf<'no'>();
+  });
+});
+
+describe('ItemOf', () => {
+  it('Includes `undefined` when the array could be empty', () => {
+    expectTypeOf<ItemOf<number[]>>().toEqualTypeOf<number | undefined>();
+    expectTypeOf<ItemOf<[number?]>>().toEqualTypeOf<number | undefined>();
+  });
+
+  it('Excludes `undefined` when the array is not empty', () => {
+    expectTypeOf<ItemOf<[1, 2, 3]>>().toEqualTypeOf<1 | 2 | 3>();
+    expectTypeOf<ItemOf<[number, ...string[]]>>().toEqualTypeOf<number | string>();
+  });
+
+  it('Returns `undefined` for an empty array', () => {
+    expectTypeOf<ItemOf<[]>>().toEqualTypeOf<undefined>();
+    expectTypeOf<ItemOf<never[]>>().toEqualTypeOf<undefined>();
   });
 });

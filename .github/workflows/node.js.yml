@@ -48,11 +48,11 @@ jobs:
       - name: Spell checking
         run: pnpm spellcheck
 
-      - name: Testing
-        run: pnpm coverage
-
       - name: Building
         run: pnpm build
 
       - name: Validate package exports
         run: pnpm exec validate-package-exports --check --strict-module-type --reporter=github
+
+      - name: Testing
+        run: pnpm coverage
