@@ -15,6 +15,7 @@
     "name": "Eric King",
     "url": "http://webdeveric.com/"
   },
+  "funding": "https://github.com/sponsors/webdeveric",
   "type": "module",
   "sideEffects": false,
   "engines": {
@@ -96,7 +97,7 @@
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "rimraf": "^6.1.6",
+    "rimraf": "^6.1.7",
     "semantic-release": "^26.0.3",
     "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
