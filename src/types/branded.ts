@@ -1,20 +1,80 @@
-import type { Primitive } from './common.js';
+import type { Builtin } from './common.js';
 
 /**
+ * The property key that holds a type's brand. It only exists at the type level.
+ *
  * @internal
  */
 export declare const brand: unique symbol;
 
+/**
+ * The marker that makes a branded type distinct. `Id` identifies the brand.
+ *
+ * Use `Branded` to apply it to a type.
+ *
+ * @example
+ * ```ts
+ * type UserId = string & Brand<'UserId'>; // Same as `Branded<string, 'UserId'>`
+ * ```
+ */
 export type Brand<Id> = {
   [brand]: Id;
 };
 
+/**
+ * Brand a type so that it is not interchangeable with other types that have the same structure.
+ *
+ * A branded value can be used where `Type` is expected, but a plain `Type` cannot be used where the branded type is expected.
+ *
+ * @example
+ * ```ts
+ * type UserId = Branded<string, 'UserId'>;
+ * type OrderId = Branded<string, 'OrderId'>;
+ *
+ * declare const userId: UserId;
+ *
+ * const value: string = userId; // OK
+ * const orderId: OrderId = userId; // Type error
+ * ```
+ */
 export type Branded<Type, Id> = Type & Brand<Id>;
 
-export type Unbranded<Type> = Type extends Branded<infer Inner, unknown> ? Omit<Inner, typeof brand> : Type;
+/**
+ * Remove the brand from a type. Types that are not branded are returned unchanged.
+ *
+ * This does not remove brands from nested properties. Use `RemoveBranding` for that.
+ *
+ * @example
+ * ```ts
+ * type UserId = Branded<string, 'UserId'>;
+ *
+ * type Id = Unbranded<UserId>; // string
+ * ```
+ */
+export type Unbranded<Type> =
+  Type extends Brand<infer Id> ? (Type extends Branded<infer Inner, Id> ? Inner : Type) : Type;
 
-export type RemoveBranding<Type> = Type extends Primitive
-  ? Unbranded<Type>
+/**
+ * Remove brands from the properties of a type, but not from the type itself.
+ *
+ * @internal
+ */
+export type RemoveNestedBranding<Type> = Type extends Builtin
+  ? Type
   : {
-      [Property in keyof Type]: Type extends Primitive ? Unbranded<Type[Property]> : RemoveBranding<Type[Property]>;
+      [Property in keyof Type]: RemoveBranding<Type[Property]>;
     };
+
+/**
+ * Recursively remove brands from a type and its properties.
+ *
+ * Built-in types (functions, dates, errors, etc.) lose their own brand but are not recursed into.
+ *
+ * @example
+ * ```ts
+ * type User = Branded<{ id: Branded<number, 'UserId'>; name: string }, 'User'>;
+ *
+ * type PlainUser = RemoveBranding<User>; // { id: number; name: string }
+ * ```
+ */
+export type RemoveBranding<Type> = RemoveNestedBranding<Unbranded<Type>>;
