@@ -6,11 +6,19 @@ describe('First', () => {
   it('returns the first element of an array', () => {
     expectTypeOf<First<[1, 2, 3]>>().toEqualTypeOf<1>();
   });
+
+  it('Accepts readonly arrays', () => {
+    expectTypeOf<First<readonly [1, 2, 3]>>().toEqualTypeOf<1>();
+  });
 });
 
 describe('Last', () => {
   it('returns the last element of an array', () => {
     expectTypeOf<Last<[1, 2, 3]>>().toEqualTypeOf<3>();
+  });
+
+  it('Accepts readonly arrays', () => {
+    expectTypeOf<Last<readonly [1, 2, 3]>>().toEqualTypeOf<3>();
   });
 });
 
@@ -18,17 +26,44 @@ describe('Head', () => {
   it('returns all but the last element of an array', () => {
     expectTypeOf<Head<[1, 2, 3]>>().toEqualTypeOf<[1, 2]>();
   });
+
+  it('Preserves readonly', () => {
+    expectTypeOf<Head<readonly [1, 2, 3]>>().toEqualTypeOf<readonly [1, 2]>();
+    expectTypeOf<Head<readonly number[]>>().toEqualTypeOf<readonly number[]>();
+  });
+
+  it('Falls back to an array of the element type', () => {
+    expectTypeOf<Head<number[]>>().toEqualTypeOf<number[]>();
+    expectTypeOf<Head<[]>>().toEqualTypeOf<never[]>();
+    expectTypeOf<Head<[1, ...string[]]>>().toEqualTypeOf<(1 | string)[]>();
+  });
 });
 
 describe('Tail', () => {
   it('returns all but the first element of an array', () => {
     expectTypeOf<Tail<[1, 2, 3]>>().toEqualTypeOf<[2, 3]>();
   });
+
+  it('Preserves readonly', () => {
+    expectTypeOf<Tail<readonly [1, 2, 3]>>().toEqualTypeOf<readonly [2, 3]>();
+    expectTypeOf<Tail<readonly number[]>>().toEqualTypeOf<readonly number[]>();
+  });
+
+  it('Falls back to an array of the element type', () => {
+    expectTypeOf<Tail<number[]>>().toEqualTypeOf<number[]>();
+    expectTypeOf<Tail<[]>>().toEqualTypeOf<never[]>();
+    expectTypeOf<Tail<[1?, 2?]>>().toEqualTypeOf<(1 | 2 | undefined)[]>();
+  });
 });
 
 describe('GetLength', () => {
   it('returns the length of an array', () => {
     expectTypeOf<GetLength<[1, 2, 3]>>().toEqualTypeOf<3>();
+  });
+
+  it('Accepts readonly arrays', () => {
+    expectTypeOf<GetLength<readonly [1, 2, 3]>>().toEqualTypeOf<3>();
+    expectTypeOf<GetLength<readonly number[]>>().toEqualTypeOf<number>();
   });
 });
 
@@ -40,6 +75,11 @@ describe('IfLength', () => {
   it('returns the false type if the array length does not match the specified length', () => {
     expectTypeOf<IfLength<[1, 2, 3], 2, 'yes', 'no'>>().toEqualTypeOf<'no'>();
   });
+
+  it('Accepts readonly arrays', () => {
+    expectTypeOf<IfLength<readonly [1, 2, 3], 3, 'yes', 'no'>>().toEqualTypeOf<'yes'>();
+    expectTypeOf<IfLength<readonly [1, 2, 3], 2, 'yes', 'no'>>().toEqualTypeOf<'no'>();
+  });
 });
 
 describe('IfEmpty', () => {
@@ -49,6 +89,11 @@ describe('IfEmpty', () => {
 
   it('returns the false type if the array is not empty', () => {
     expectTypeOf<IfEmpty<[1, 2, 3], 'yes', 'no'>>().toEqualTypeOf<'no'>();
+  });
+
+  it('Accepts readonly arrays', () => {
+    expectTypeOf<IfEmpty<readonly [], 'yes', 'no'>>().toEqualTypeOf<'yes'>();
+    expectTypeOf<IfEmpty<readonly [1, 2, 3], 'yes', 'no'>>().toEqualTypeOf<'no'>();
   });
 });
 
@@ -76,5 +121,12 @@ describe('ItemOf', () => {
   it('Returns `undefined` for an empty array', () => {
     expectTypeOf<ItemOf<[]>>().toEqualTypeOf<undefined>();
     expectTypeOf<ItemOf<never[]>>().toEqualTypeOf<undefined>();
+  });
+
+  it('Accepts readonly arrays', () => {
+    const options = [1, 2, 3] as const satisfies readonly number[];
+
+    expectTypeOf<ItemOf<typeof options>>().toEqualTypeOf<1 | 2 | 3>();
+    expectTypeOf<ItemOf<readonly [number, ...string[]]>>().toEqualTypeOf<number | string>();
   });
 });

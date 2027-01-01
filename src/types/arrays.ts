@@ -1,17 +1,36 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-export type First<T extends any[]> = T extends [infer Data, ...any[]] ? Data : never;
+export type First<T extends readonly unknown[]> = T extends readonly [infer Data, ...unknown[]] ? Data : never;
 
-export type Last<T extends any[]> = T extends [...any[], infer L] ? L : never;
+export type Last<T extends readonly unknown[]> = T extends readonly [...unknown[], infer L] ? L : never;
 
-export type Head<T extends any[]> = T extends [...infer Data, any] ? Data : any[];
+/**
+ * Get all but the last element of `T`. The result is readonly when `T` is readonly.
+ * Falls back to an array of the element type when the last element cannot be separated.
+ */
+export type Head<T extends readonly unknown[]> = T extends unknown[]
+  ? T extends [...infer Data, unknown]
+    ? Data
+    : T[number][]
+  : T extends readonly [...infer Data, unknown]
+    ? Readonly<Data>
+    : readonly T[number][];
 
-export type Tail<T extends any[]> = T extends [any, ...infer Data] ? Data : any[];
+/**
+ * Get all but the first element of `T`. The result is readonly when `T` is readonly.
+ * Falls back to an array of the element type when the first element cannot be separated.
+ */
+export type Tail<T extends readonly unknown[]> = T extends unknown[]
+  ? T extends [unknown, ...infer Data]
+    ? Data
+    : T[number][]
+  : T extends readonly [unknown, ...infer Data]
+    ? Readonly<Data>
+    : readonly T[number][];
 
-export type GetLength<A extends any[]> = A extends { length: infer L } ? L : never;
+export type GetLength<A extends readonly unknown[]> = A extends { readonly length: infer L } ? L : never;
 
-export type IfLength<A extends any[], L extends number, T, F> = GetLength<A> extends L ? T : F;
+export type IfLength<A extends readonly unknown[], L extends number, T, F> = GetLength<A> extends L ? T : F;
 
-export type IfEmpty<A extends any[], T, F> = GetLength<A> extends 0 ? T : F;
+export type IfEmpty<A extends readonly unknown[], T, F> = GetLength<A> extends 0 ? T : F;
 
 /**
  * Check if `Type` is an array (excluding tuples).
