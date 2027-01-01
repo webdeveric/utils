@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { describe, expectTypeOf, it } from 'vitest';
 
 import type { Brand, brand, Branded, RemoveBranding, Unbranded } from '../../src/types/branded.js';
@@ -92,6 +94,7 @@ describe('Unbranded', () => {
 
   it('should not change types that are not branded', () => {
     expectTypeOf<Unbranded<Record<PropertyKey, string>>>().toEqualTypeOf<Record<PropertyKey, string>>();
+    expectTypeOf<Unbranded<any>>().toBeAny();
     expectTypeOf<Unbranded<string>>().toEqualTypeOf<string>();
     expectTypeOf<Unbranded<{ a: string }>>().toEqualTypeOf<{ a: string }>();
   });

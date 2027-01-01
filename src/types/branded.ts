@@ -1,4 +1,5 @@
 import type { Builtin } from './common.js';
+import type { IsAny } from './utils.js';
 
 /**
  * The property key that holds a type's brand. It only exists at the type level.
@@ -44,11 +45,12 @@ export type Branded<Type, Id> = Type & Brand<Id>;
  *
  * @internal
  */
-export type OmitBrand<Type> = 0 extends 1 & Type
-  ? Type
-  : typeof brand extends keyof Type
-    ? { [Property in keyof Type as Exclude<Property, typeof brand>]: Type[Property] }
-    : Type;
+export type OmitBrand<Type> =
+  IsAny<Type> extends true
+    ? Type
+    : typeof brand extends keyof Type
+      ? { [Property in keyof Type as Exclude<Property, typeof brand>]: Type[Property] }
+      : Type;
 
 /**
  * Remove the brand from a type. Types that are not branded are returned unchanged.
