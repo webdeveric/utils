@@ -1,5 +1,5 @@
-import type { Builtin } from './common.js';
-import type { IsAny } from './utils.js';
+import type { Primitive } from './common.js';
+import type { Equals, IsAny } from './utils.js';
 
 /**
  * The property key that holds a type's brand. It only exists at the type level.
@@ -78,16 +78,23 @@ export type Unbranded<Type> =
  *
  * @internal
  */
-export type RemoveNestedBranding<Type> = Type extends Builtin
+export type RemoveNestedBranding<Type> = unknown extends Type
   ? Type
-  : {
-      [Property in keyof Type]: RemoveBranding<Type[Property]>;
-    };
+  : Type extends Primitive | Function
+    ? Type
+    : // Only stop on the exact built-in types, since subtypes can have their own branded properties.
+      true extends Equals<Type, Date> | Equals<Type, Error> | Equals<Type, RegExp>
+      ? Type
+      : {
+          [Property in keyof Type]: RemoveBranding<Type[Property]>;
+        };
 
 /**
  * Recursively remove brands from a type and its properties.
  *
- * Built-in types (functions, dates, errors, etc.) lose their own brand but are not recursed into.
+ * Functions, `Date`, `Error`, and `RegExp` lose their own brand but are not recursed into.
+ * Types that extend `Date`, `Error`, or `RegExp` are recursed into, but functions with extra properties are not,
+ * since mapping over a function type would remove its call signatures.
  *
  * @example
  * ```ts

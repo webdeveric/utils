@@ -171,6 +171,47 @@ describe('RemoveBranding', () => {
   it('should preserve built-in objects', () => {
     expectTypeOf<RemoveBranding<Branded<Date, 'CreatedAt'>>>().toEqualTypeOf<Date>();
     expectTypeOf<RemoveBranding<{ date: Date; pattern: RegExp }>>().toEqualTypeOf<{ date: Date; pattern: RegExp }>();
+    expectTypeOf<RemoveBranding<{ error: Error }>>().toEqualTypeOf<{ error: Error }>();
+  });
+
+  it('should remove brands from the properties of types that extend a built-in object', () => {
+    class HttpError extends Error {
+      declare status: Branded<number, 'Status'>;
+
+      declare request?: { id: Branded<string, 'RequestId'> };
+    }
+
+    type PlainHttpError = RemoveBranding<Branded<HttpError, 'HttpError'>>;
+
+    expectTypeOf<PlainHttpError>().toExtend<Error>();
+    expectTypeOf<PlainHttpError['status']>().toEqualTypeOf<number>();
+    expectTypeOf<PlainHttpError['request']>().toEqualTypeOf<{ id: string } | undefined>();
+    expectTypeOf<PlainHttpError['cause']>().toEqualTypeOf<unknown>();
+
+    type PlainDate = RemoveBranding<Date & { zone?: Branded<string, 'Zone'> }>;
+
+    expectTypeOf<PlainDate>().toExtend<Date>();
+    expectTypeOf<PlainDate['zone']>().toEqualTypeOf<string | undefined>();
+
+    expectTypeOf<RemoveBranding<RegExp & { id: Branded<string, 'Id'> }>['id']>().toEqualTypeOf<string>();
+  });
+
+  it('should remove brands from plain objects that are structurally compatible with `Error`', () => {
+    expectTypeOf<
+      RemoveBranding<{ name: Branded<string, 'Name'>; message: string; id: Branded<number, 'Id'> }>
+    >().toEqualTypeOf<{ name: string; message: string; id: number }>();
+  });
+
+  it('should preserve functions that have properties', () => {
+    type Fn = { (value: string): number; id: Branded<string, 'Id'> };
+
+    expectTypeOf<RemoveBranding<Fn>>().toEqualTypeOf<Fn>();
+  });
+
+  it('should preserve `any` and `unknown`', () => {
+    expectTypeOf<RemoveBranding<any>>().toBeAny();
+    expectTypeOf<RemoveBranding<unknown>>().toBeUnknown();
+    expectTypeOf<RemoveBranding<{ a: any; b: unknown }>>().toEqualTypeOf<{ a: any; b: unknown }>();
   });
 
   it('should handle recursive types', () => {
