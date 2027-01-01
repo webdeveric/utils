@@ -19,6 +19,15 @@ export type IfSame<Left, Right, T, F> = [Left] extends [Right] ? ([Right] extend
 export type Equals<Left, Right> =
   (<Type>() => Type extends Left ? 1 : 2) extends <Type>() => Type extends Right ? 1 : 2 ? true : false;
 
+/**
+ * Check if a type is `any`.
+ *
+ * `1 & Type` is only a supertype of `0` when `Type` is `any`, since `any` absorbs intersections.
+ */
+export type IsAny<Type> = 0 extends 1 & Type ? true : false;
+
+export type IfAny<Type, T, F> = IsAny<Type> extends true ? T : F;
+
 export type NotPromise<Type> = Type extends Promise<any> ? never : Type;
 
 export type CanBeUndefined<Type, T, F> = Type | undefined extends Type ? T : F;
