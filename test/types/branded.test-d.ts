@@ -1,6 +1,7 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
 import type { Brand, brand, Branded, RemoveBranding, Unbranded } from '../../src/types/branded.js';
+import type { Pretty } from '../../src/types/utils.js';
 
 describe('Brand', () => {
   it('should store the id under the brand key', () => {
@@ -69,13 +70,40 @@ describe('Unbranded', () => {
     expectTypeOf<Unbranded<Branded<() => void, 'Test'>>>().toEqualTypeOf<() => void>();
   });
 
+  it('should remove the brand from flattened types', () => {
+    expectTypeOf<Unbranded<Pretty<Branded<{ a: 1; readonly b?: 2 }, 'Test'>>>>().toEqualTypeOf<{
+      a: 1;
+      readonly b?: 2;
+    }>();
+  });
+
+  it('should remove the brand from mapped types', () => {
+    expectTypeOf<Unbranded<Readonly<Branded<{ a: 1 }, 'Test'>>>>().toEqualTypeOf<{ readonly a: 1 }>();
+    expectTypeOf<Unbranded<Partial<Branded<{ a: 1 }, 'Test'>>>>().toEqualTypeOf<{ a?: 1 }>();
+  });
+
+  it('should remove the brand from interfaces that extend `Brand`', () => {
+    interface Example extends Brand<'Example'> {
+      a: 1;
+    }
+
+    expectTypeOf<Unbranded<Example>>().toEqualTypeOf<{ a: 1 }>();
+  });
+
   it('should not change types that are not branded', () => {
+    expectTypeOf<Unbranded<Record<PropertyKey, string>>>().toEqualTypeOf<Record<PropertyKey, string>>();
     expectTypeOf<Unbranded<string>>().toEqualTypeOf<string>();
     expectTypeOf<Unbranded<{ a: string }>>().toEqualTypeOf<{ a: string }>();
   });
 });
 
 describe('RemoveBranding', () => {
+  it('should remove brands from flattened types', () => {
+    expectTypeOf<
+      RemoveBranding<Pretty<Branded<{ child: Pretty<Branded<{ id: Branded<number, 'Id'> }, 'Child'>> }, 'Parent'>>>
+    >().toEqualTypeOf<{ child: { id: number } }>();
+  });
+
   it('should remove brands from primitives', () => {
     expectTypeOf<RemoveBranding<Branded<string, 'Test'>>>().toEqualTypeOf<string>();
   });

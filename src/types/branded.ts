@@ -40,6 +40,17 @@ export type Brand<Id> = {
 export type Branded<Type, Id> = Type & Brand<Id>;
 
 /**
+ * Remove the brand property from an object type. Types without the property (and `any`) are returned unchanged.
+ *
+ * @internal
+ */
+export type OmitBrand<Type> = 0 extends 1 & Type
+  ? Type
+  : typeof brand extends keyof Type
+    ? { [Property in keyof Type as Exclude<Property, typeof brand>]: Type[Property] }
+    : Type;
+
+/**
  * Remove the brand from a type. Types that are not branded are returned unchanged.
  *
  * This does not remove brands from nested properties. Use `RemoveBranding` for that.
@@ -52,7 +63,12 @@ export type Branded<Type, Id> = Type & Brand<Id>;
  * ```
  */
 export type Unbranded<Type> =
-  Type extends Brand<infer Id> ? (Type extends Branded<infer Inner, Id> ? Inner : Type) : Type;
+  Type extends Brand<infer Id>
+    ? Type extends Branded<infer Inner, Id>
+      ? // `Inner` still has the brand when `Type` is not an intersection, such as a flattened type or an interface.
+        OmitBrand<Inner>
+      : Type
+    : OmitBrand<Type>;
 
 /**
  * Remove brands from the properties of a type, but not from the type itself.
