@@ -30,6 +30,6 @@ export type IsArrayLike<Type> = IfArrayLike<Type, true, false>;
 /**
  * Get the type of a single item from `Input`, including `undefined` when `Input` could be empty.
  */
-export type ItemOf<Input extends unknown[]> = Input extends [unknown, ...unknown[]]
+export type ItemOf<Input extends readonly unknown[]> = Input extends readonly [unknown, ...unknown[]]
   ? Input[number]
   : Input[number] | undefined;
