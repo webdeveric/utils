@@ -63,7 +63,26 @@ describe('Tail', () => {
   it('Falls back to an array of the element type', () => {
     expectTypeOf<Tail<number[]>>().toEqualTypeOf<number[]>();
     expectTypeOf<Tail<[]>>().toEqualTypeOf<never[]>();
-    expectTypeOf<Tail<[1?, 2?]>>().toEqualTypeOf<(1 | 2 | undefined)[]>();
+    expectTypeOf<Tail<readonly []>>().toEqualTypeOf<readonly never[]>();
+  });
+
+  it('Handles optional and rest elements', () => {
+    expectTypeOf<Tail<[1?]>>().toEqualTypeOf<[]>();
+    expectTypeOf<Tail<[1?, 2?]>>().toEqualTypeOf<[2?]>();
+    expectTypeOf<Tail<readonly [1?, 2?]>>().toEqualTypeOf<readonly [2?]>();
+    expectTypeOf<Tail<[1, 2?]>>().toEqualTypeOf<[2?]>();
+    expectTypeOf<Tail<[1?, ...string[]]>>().toEqualTypeOf<string[]>();
+    expectTypeOf<Tail<[1, ...string[]]>>().toEqualTypeOf<string[]>();
+    expectTypeOf<Tail<[...string[], 1]>>().toEqualTypeOf<(string | 1)[]>();
+    expectTypeOf<Tail<readonly [...string[], 1]>>().toEqualTypeOf<readonly (string | 1)[]>();
+    expectTypeOf<Tail<[1, ...unknown[]]>>().toEqualTypeOf<unknown[]>();
+    expectTypeOf<Tail<[1, ...any[]]>>().toEqualTypeOf<any[]>();
+    expectTypeOf<Tail<[1, 2, ...unknown[]]>>().toEqualTypeOf<[2, ...unknown[]]>();
+  });
+
+  it('Handles optional parameters', () => {
+    expectTypeOf<Tail<Parameters<(a?: number, b?: string) => void>>>().toEqualTypeOf<[b?: string]>();
+    expectTypeOf<[5]>().not.toExtend<Tail<Parameters<(a?: number, b?: string) => void>>>();
   });
 
   it('Returns a mutable array for any', () => {

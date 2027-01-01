@@ -32,11 +32,16 @@ export type Tail<T extends readonly unknown[]> = IfAny<
   T,
   any[],
   T extends unknown[]
-    ? T extends [unknown, ...infer Data]
-      ? Data
+    ? T extends [unknown?, ...infer Data]
+      ? // `Data` is `unknown[]` when `T` has no leading element, such as `[]` or `[...string[], number]`.
+        unknown[] extends Data
+        ? T[number][]
+        : Data
       : T[number][]
-    : T extends readonly [unknown, ...infer Data]
-      ? Readonly<Data>
+    : T extends readonly [unknown?, ...infer Data]
+      ? unknown[] extends Data
+        ? readonly T[number][]
+        : Readonly<Data>
       : readonly T[number][]
 >;
 
