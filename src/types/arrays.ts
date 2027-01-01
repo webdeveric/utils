@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+import type { IfAny } from './utils.js';
+
 export type First<T extends readonly unknown[]> = T extends readonly [infer Data, ...unknown[]] ? Data : never;
 
 export type Last<T extends readonly unknown[]> = T extends readonly [...unknown[], infer L] ? L : never;
@@ -5,26 +9,36 @@ export type Last<T extends readonly unknown[]> = T extends readonly [...unknown[
 /**
  * Get all but the last element of `T`. The result is readonly when `T` is readonly.
  * Falls back to an array of the element type when the last element cannot be separated.
+ * Returns `any[]` when `T` is `any`.
  */
-export type Head<T extends readonly unknown[]> = T extends unknown[]
-  ? T extends [...infer Data, unknown]
-    ? Data
-    : T[number][]
-  : T extends readonly [...infer Data, unknown]
-    ? Readonly<Data>
-    : readonly T[number][];
+export type Head<T extends readonly unknown[]> = IfAny<
+  T,
+  any[],
+  T extends unknown[]
+    ? T extends [...infer Data, unknown]
+      ? Data
+      : T[number][]
+    : T extends readonly [...infer Data, unknown]
+      ? Readonly<Data>
+      : readonly T[number][]
+>;
 
 /**
  * Get all but the first element of `T`. The result is readonly when `T` is readonly.
  * Falls back to an array of the element type when the first element cannot be separated.
+ * Returns `any[]` when `T` is `any`.
  */
-export type Tail<T extends readonly unknown[]> = T extends unknown[]
-  ? T extends [unknown, ...infer Data]
-    ? Data
-    : T[number][]
-  : T extends readonly [unknown, ...infer Data]
-    ? Readonly<Data>
-    : readonly T[number][];
+export type Tail<T extends readonly unknown[]> = IfAny<
+  T,
+  any[],
+  T extends unknown[]
+    ? T extends [unknown, ...infer Data]
+      ? Data
+      : T[number][]
+    : T extends readonly [unknown, ...infer Data]
+      ? Readonly<Data>
+      : readonly T[number][]
+>;
 
 export type GetLength<A extends readonly unknown[]> = A extends { readonly length: infer L } ? L : never;
 

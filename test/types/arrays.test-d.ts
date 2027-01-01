@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { describe, expectTypeOf, it } from 'vitest';
 
 import type { First, Last, Head, Tail, GetLength, IfLength, IfEmpty, IfArray, ItemOf } from '../../src/types/arrays.js';
@@ -37,6 +39,15 @@ describe('Head', () => {
     expectTypeOf<Head<[]>>().toEqualTypeOf<never[]>();
     expectTypeOf<Head<[1, ...string[]]>>().toEqualTypeOf<(1 | string)[]>();
   });
+
+  it('Returns a mutable array for any', () => {
+    expectTypeOf<Head<any>>().toEqualTypeOf<any[]>();
+    expectTypeOf<Head<any[]>>().toEqualTypeOf<any[]>();
+  });
+
+  it('Handles each member of a union', () => {
+    expectTypeOf<Head<[1, 2] | readonly [3, 4]>>().toEqualTypeOf<[1] | readonly [3]>();
+  });
 });
 
 describe('Tail', () => {
@@ -53,6 +64,15 @@ describe('Tail', () => {
     expectTypeOf<Tail<number[]>>().toEqualTypeOf<number[]>();
     expectTypeOf<Tail<[]>>().toEqualTypeOf<never[]>();
     expectTypeOf<Tail<[1?, 2?]>>().toEqualTypeOf<(1 | 2 | undefined)[]>();
+  });
+
+  it('Returns a mutable array for any', () => {
+    expectTypeOf<Tail<any>>().toEqualTypeOf<any[]>();
+    expectTypeOf<Tail<any[]>>().toEqualTypeOf<any[]>();
+  });
+
+  it('Handles each member of a union', () => {
+    expectTypeOf<Tail<[1, 2] | readonly [3, 4]>>().toEqualTypeOf<[2] | readonly [4]>();
   });
 });
 
