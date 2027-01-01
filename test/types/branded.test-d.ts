@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-empty-object-type */
 
 import { describe, expectTypeOf, it } from 'vitest';
 
@@ -90,6 +90,13 @@ describe('Unbranded', () => {
     }
 
     expectTypeOf<Unbranded<Example>>().toEqualTypeOf<{ a: 1 }>();
+  });
+
+  it('should return an empty object type when only the brand is left', () => {
+    expectTypeOf<Unbranded<Branded<{}, 'Test'>>>().toEqualTypeOf<{}>();
+    expectTypeOf<Unbranded<Brand<'Test'>>>().toEqualTypeOf<{}>();
+    expectTypeOf<Unbranded<Pretty<Branded<{}, 'Test'>>>>().toEqualTypeOf<{}>();
+    expectTypeOf<null>().not.toExtend<Unbranded<Branded<{}, 'Test'>>>();
   });
 
   it('should not change types that are not branded', () => {

@@ -67,8 +67,9 @@ export type OmitBrand<Type> =
 export type Unbranded<Type> =
   Type extends Brand<infer Id>
     ? Type extends Branded<infer Inner, Id>
-      ? // `Inner` still has the brand when `Type` is not an intersection, such as a flattened type or an interface.
-        OmitBrand<Inner>
+      ? // `Inner` is `unknown` when nothing but the brand is left, such as `Branded<{}, Id>`.
+        // `Inner` still has the brand when `Type` is not an intersection, such as a flattened type or an interface.
+        OmitBrand<unknown extends Inner ? Type : Inner>
       : Type
     : OmitBrand<Type>;
 
