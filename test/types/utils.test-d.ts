@@ -1,6 +1,16 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { describe, expectTypeOf, it } from 'vitest';
 
-import type { DeepPartial, HasOnlyNumericKeys, IntersectionOf, ParseNumber, UnionOf } from '../../src/types/utils.js';
+import type {
+  DeepPartial,
+  HasOnlyNumericKeys,
+  IfAny,
+  IntersectionOf,
+  IsAny,
+  ParseNumber,
+  UnionOf,
+} from '../../src/types/utils.js';
 
 describe('HasOnlyNumericKeys', () => {
   it('should return false for non-numeric keys', () => {
@@ -9,6 +19,33 @@ describe('HasOnlyNumericKeys', () => {
 
   it('should return true for objects with numeric keys', () => {
     expectTypeOf<HasOnlyNumericKeys<{ 0: string }>>().toEqualTypeOf<true>();
+  });
+});
+
+describe('IsAny', () => {
+  it('should return true for any', () => {
+    expectTypeOf<IsAny<any>>().toEqualTypeOf<true>();
+  });
+
+  it('should return false for other types', () => {
+    expectTypeOf<IsAny<unknown>>().toEqualTypeOf<false>();
+    expectTypeOf<IsAny<never>>().toEqualTypeOf<false>();
+    expectTypeOf<IsAny<0>>().toEqualTypeOf<false>();
+    expectTypeOf<IsAny<1>>().toEqualTypeOf<false>();
+    expectTypeOf<IsAny<string | undefined>>().toEqualTypeOf<false>();
+    expectTypeOf<IsAny<{ a: any }>>().toEqualTypeOf<false>();
+  });
+});
+
+describe('IfAny', () => {
+  it('should return the first type for any', () => {
+    expectTypeOf<IfAny<any, 'yes', 'no'>>().toEqualTypeOf<'yes'>();
+  });
+
+  it('should return the second type for other types', () => {
+    expectTypeOf<IfAny<unknown, 'yes', 'no'>>().toEqualTypeOf<'no'>();
+    expectTypeOf<IfAny<never, 'yes', 'no'>>().toEqualTypeOf<'no'>();
+    expectTypeOf<IfAny<string, 'yes', 'no'>>().toEqualTypeOf<'no'>();
   });
 });
 

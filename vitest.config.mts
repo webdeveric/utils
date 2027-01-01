@@ -9,6 +9,8 @@ export default defineConfig({
     },
     typecheck: {
       enabled: true,
+      // This config has no project references, so imports resolve to `src` instead of the declarations in `dist`.
+      tsconfig: './tsconfig.vitest.json',
       include: ['./test/**/*.test-d.ts'],
     },
     coverage: {

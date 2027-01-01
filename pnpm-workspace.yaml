@@ -18,6 +18,7 @@ minimumReleaseAgeExclude:
 minimumReleaseAgeExcludePrune: true
 
 overrides:
+  glob@>=9.2.0 <15.0.14: ^15.0.14
   tar@<8.0.2: ^8.0.2
 
 update:
